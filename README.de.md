@@ -67,14 +67,15 @@ Objekte auf anderen Ebenen gehen nach Farbe.
 
 - **Gerät**: *xTool M2* schreibt die Laser-Einstellungen ins Projekt; *Keins* schreibt nur die Zeichnung und
   überlässt Gerät und Einstellungen xTool Studio.
-- **Lasermodul** (M2): Diode 10 W, 20 W, 40 W oder Infrarot 3 W.
+- **Lasermodul** (M2): Diode 40 W (Standard), 20 W, 10 W oder Infrarot 3 W.
 - **Position**: *Wie auf der Zeichenfläche*: die linke obere Ecke der Zeichenfläche ist der Nullpunkt des Lasers,
   das Layout bleibt wie gezeichnet. *An den Nullpunkt*: die Grafik wandert mit dem **Randabstand** an den
   Nullpunkt. **Zeichenfläche** wählt, welche Zeichenfläche zählt.
 - **Materialstärke** (M2): steht im Projekt, für den Fokus.
-- **Schneiden / Ritzen / Gravieren**: Leistung (%), Geschwindigkeit (mm/s) und Durchgänge. Die Standardwerte sind
-  xTools eigene Werte für 3 mm Lindenholz mit dem 10-W-Modul des M2: schneiden 100 % / 6 mm/s, ritzen 60 % /
-  80 mm/s, gravieren 77 % / 200 mm/s. Für anderes Material einen Materialtest machen.
+- **Schneiden / Ritzen / Gravieren**: Leistung (%), Geschwindigkeit (mm/s) und Durchgänge. Sie kommen in Studio als
+  eigene Werte an (nicht als Material-Referenz), Studio behält sie also. Die Standardwerte sind xTools Referenz für
+  3 mm Lindensperrholz mit dem 40-W-Modul des M2: schneiden 100 % / 15 mm/s, ritzen 18 % / 80 mm/s, gravieren
+  25 % / 180 mm/s. Für das 10- oder 20-W-Modul oder anderes Material eigene Werte eintragen.
 - **Konturstärke** (SVG): die Strichstärke im SVG, Standard 0,1 mm. Sie ändert nur das Aussehen; der Laser fährt
   die Mittellinie.
 
@@ -154,6 +155,7 @@ Die CI testet und baut jeden Push. Ein Release: Version in `Cargo.toml` und in b
 | `src/manifest.rs`, `src/opts.rs`, `src/i18n.rs` | Manifeste, Optionen, Hinweise |
 | `src/lib.rs` | die WebAssembly-Schnittstelle (`vc_manifest`-Abschnitt, `vc_alloc`, `vc_run`) |
 | `helper/` | der LaunchAgent zum automatischen Öffnen |
+| `ci/check_wasm.py` | prüft Manifest-Abschnitt und Exporte jedes Moduls (CI) |
 
 ## Lizenz
 

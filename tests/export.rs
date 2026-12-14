@@ -55,6 +55,11 @@ fn project_has_studios_layout() {
     let cut = mode["profiles"].as_object().unwrap().values().find(|p| p["processingType"] == "VECTOR_CUTTING").unwrap();
     assert_eq!(cut["values"]["speed"], json!(8.0));
     assert_eq!(cut["values"]["laser"], "laser_blue_20W");
+    // The values come as the user's own (a `custom` patch), which Studio keeps over the material.
+    let patch_id = bindings.iter().find(|b| b["baseProfileId"] == cut["id"]).unwrap()["patchIds"][0].as_str().unwrap();
+    let patch = &mode["patches"][patch_id];
+    assert_eq!(patch["source"], "custom");
+    assert_eq!(patch["overrides"]["speed"], json!(8.0));
     assert_eq!(device["power"], json!([20]));
 }
 

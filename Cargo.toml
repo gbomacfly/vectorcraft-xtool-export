@@ -1,14 +1,15 @@
 [package]
 name = "vectorcraft-xtool-export"
 description = "VectorCraft exporter plug-ins for xTool Studio: an .xs project with laser settings and a clean SVG"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/gbomacfly/vectorcraft-xtool-export"
 publish = false
 
+# A plain library for the tests and the converter; build.sh compiles it as a cdylib for wasm
+# (`cargo rustc --crate-type cdylib`), so the two never collide in target/.
 [lib]
-crate-type = ["cdylib", "rlib"]
 
 [[bin]]
 name = "xtool-convert"

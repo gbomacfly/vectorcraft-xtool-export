@@ -17,6 +17,7 @@ jobs:
           targets: wasm32-unknown-unknown
       - run: cargo test --release
       - run: ./build.sh
+      - run: python3 ci/check_wasm.py dist/*.wasm
       - name: Package the helper
         run: tar -czf dist/xtool-autoopen.tar.gz -C helper install-autoopen.sh xtool-autoopen.sh
       - name: Publish

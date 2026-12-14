@@ -5,7 +5,7 @@
 pub const XS: &str = r#"{
   "id": "de.gbomacfly.xtool-studio",
   "name": "xTool Studio Project",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "exporter",
   "abi": 1,
   "author": "Sascha (gbomacfly)",
@@ -13,7 +13,7 @@ pub const XS: &str = r#"{
   "extensions": ["xs"],
   "params": {
     "device": {"type": "choice", "options": ["m2", "none"], "default": "m2", "label": "Machine", "help": "With a machine the file carries power, speed and passes per layer. None leaves the settings to xTool Studio."},
-    "laser": {"type": "choice", "options": ["blue10", "blue20", "blue40", "ir3"], "default": "blue10", "label": "Laser module", "visibleWhen": {"device": ["m2"]}},
+    "laser": {"type": "choice", "options": ["blue40", "blue20", "blue10", "ir3"], "default": "blue40", "label": "Laser module", "visibleWhen": {"device": ["m2"]}},
     "assign": {"type": "choice", "options": ["color", "layer"], "default": "color", "label": "Process from", "help": "Colour: red stroke cuts, blue stroke scores, a fill engraves.\nLayer: a VectorCraft layer named Cut/Schneiden, Score/Ritzen or Engrave/Gravur decides; other layers go by colour."},
     "otherStrokes": {"type": "choice", "options": ["cut", "score", "skip"], "default": "cut", "label": "Other strokes", "help": "Strokes that are neither red nor blue and have no fill."},
     "position": {"type": "choice", "options": ["artboard", "origin"], "default": "artboard", "label": "Position", "help": "Artboard: the artboard's top-left corner is the laser's origin. Origin: the art is moved to the origin, with the margin."},
@@ -21,13 +21,13 @@ pub const XS: &str = r#"{
     "margin": {"type": "number", "min": 0, "max": 100, "default": 5, "unit": "mm", "label": "Margin", "visibleWhen": {"position": ["origin"]}},
     "thickness": {"type": "number", "min": 0, "max": 50, "default": 3, "unit": "mm", "label": "Material thickness", "group": "Material", "visibleWhen": {"device": ["m2"]}},
     "cutPower": {"type": "number", "min": 1, "max": 100, "default": 100, "unit": "%", "label": "Power", "group": "Cut", "visibleWhen": {"device": ["m2"]}},
-    "cutSpeed": {"type": "number", "min": 0.1, "max": 600, "default": 6, "unit": "mm/s", "label": "Speed", "group": "Cut", "visibleWhen": {"device": ["m2"]}},
+    "cutSpeed": {"type": "number", "min": 0.1, "max": 600, "default": 15, "unit": "mm/s", "label": "Speed", "group": "Cut", "visibleWhen": {"device": ["m2"]}},
     "cutPasses": {"type": "int", "min": 1, "max": 50, "default": 1, "label": "Passes", "group": "Cut", "visibleWhen": {"device": ["m2"]}},
-    "scorePower": {"type": "number", "min": 1, "max": 100, "default": 60, "unit": "%", "label": "Power", "group": "Score", "visibleWhen": {"device": ["m2"]}},
+    "scorePower": {"type": "number", "min": 1, "max": 100, "default": 18, "unit": "%", "label": "Power", "group": "Score", "visibleWhen": {"device": ["m2"]}},
     "scoreSpeed": {"type": "number", "min": 0.1, "max": 600, "default": 80, "unit": "mm/s", "label": "Speed", "group": "Score", "visibleWhen": {"device": ["m2"]}},
     "scorePasses": {"type": "int", "min": 1, "max": 50, "default": 1, "label": "Passes", "group": "Score", "visibleWhen": {"device": ["m2"]}},
-    "engravePower": {"type": "number", "min": 1, "max": 100, "default": 77, "unit": "%", "label": "Power", "group": "Engrave", "visibleWhen": {"device": ["m2"]}},
-    "engraveSpeed": {"type": "number", "min": 0.1, "max": 600, "default": 200, "unit": "mm/s", "label": "Speed", "group": "Engrave", "visibleWhen": {"device": ["m2"]}},
+    "engravePower": {"type": "number", "min": 1, "max": 100, "default": 25, "unit": "%", "label": "Power", "group": "Engrave", "visibleWhen": {"device": ["m2"]}},
+    "engraveSpeed": {"type": "number", "min": 0.1, "max": 600, "default": 180, "unit": "mm/s", "label": "Speed", "group": "Engrave", "visibleWhen": {"device": ["m2"]}},
     "engravePasses": {"type": "int", "min": 1, "max": 50, "default": 1, "label": "Passes", "group": "Engrave", "visibleWhen": {"device": ["m2"]}}
   },
   "translations": {
@@ -61,7 +61,7 @@ pub const XS: &str = r#"{
 pub const SVG: &str = r#"{
   "id": "de.gbomacfly.xtool-svg",
   "name": "SVG for xTool (mm)",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "exporter",
   "abi": 1,
   "author": "Sascha (gbomacfly)",

@@ -10,7 +10,7 @@ cd "$(dirname "$0")"
 mkdir -p dist
 build() {
   # An empty RUSTFLAGS keeps SIMD off: the plug-in host does not accept SIMD instructions.
-  RUSTFLAGS= cargo build --release --lib --target wasm32-unknown-unknown ${XBUILD:-} --features "$2" --target-dir "target/$1"
+  RUSTFLAGS= cargo rustc --release --lib --crate-type cdylib --target wasm32-unknown-unknown ${XBUILD:-} --features "$2" --target-dir "target/$1"
   cp "target/$1/wasm32-unknown-unknown/release/vectorcraft_xtool_export.wasm" "dist/$1.wasm"
   echo "dist/$1.wasm ($(wc -c < "dist/$1.wasm") bytes)"
 }

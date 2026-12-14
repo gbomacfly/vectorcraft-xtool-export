@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1
+
+- The laser settings now arrive in xTool Studio as the user's own values (a `custom` patch), so Studio no longer
+  replaces them with the material's reference values when it opens the project.
+- Defaults for the M2 40 W module (xTool's reference for 3 mm basswood plywood): cut 100 % / 15 mm/s, score
+  18 % / 80 mm/s, engrave 25 % / 180 mm/s.
+
 ## 1.0.0
 
 - First release: xTool Studio project exporter (`.xs`) with layers for cut, score and fill engraving and the

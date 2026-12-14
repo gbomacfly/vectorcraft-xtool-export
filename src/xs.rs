@@ -143,6 +143,15 @@ fn m2_values(process: Process, s: Setting, laser: &str) -> Value {
     v
 }
 
+/// Power, speed and passes as the user's own values (the `custom` patch's overrides).
+fn custom_values(s: Setting) -> Value {
+    json!({
+        "power": round(s.power.clamp(1.0, 100.0), 1),
+        "speed": round(s.speed.max(0.1), 1),
+        "repeat": s.passes.max(1)
+    })
+}
+
 pub fn processing_type(p: Process) -> &'static str {
     match p {
         Process::Cut => "VECTOR_CUTTING",
@@ -252,6 +261,7 @@ pub fn write(placed: &Placed, opts: &Opts, name: &str, created_ms: u64, seed: &[
     zip.add("devices/", b"");
     if with_device {
         let mut profiles = serde_json::Map::new();
+        let mut patches = serde_json::Map::new();
         let mut bindings = Vec::new();
         for (process, list) in &by_process {
             if list.is_empty() {
@@ -264,7 +274,11 @@ pub fn write(placed: &Placed, opts: &Opts, name: &str, created_ms: u64, seed: &[
             };
             let pid = format!("profile_{}", ids.hex8());
             profiles.insert(pid.clone(), json!({"id": pid, "processingType": processing_type(*process), "values": m2_values(*process, setting, opts.laser.id())}));
-            bindings.push(json!({"bindingId": format!("binding_{}", ids.hex8()), "baseProfileId": pid, "patchIds": [], "displayIds": list}));
+            // Studio lays the material's reference values over a bare profile when it opens the
+            // file; values the user set live in a patch of source `custom` on top, which it keeps.
+            let patch = format!("patch_{}", ids.hex8());
+            patches.insert(patch.clone(), json!({"id": patch, "profileId": pid, "source": "custom", "overrides": custom_values(setting)}));
+            bindings.push(json!({"bindingId": format!("binding_{}", ids.hex8()), "baseProfileId": pid, "patchIds": [patch], "displayIds": list}));
         }
         let device = json!({
             "id": device_id,
@@ -293,7 +307,7 @@ pub fn write(placed: &Placed, opts: &Opts, name: &str, created_ms: u64, seed: &[
                                 "purifierGear": 2
                             },
                             "profiles": profiles,
-                            "patches": {},
+                            "patches": patches,
                             "bindings": bindings
                         }
                     }

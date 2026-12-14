@@ -66,14 +66,15 @@ Objects on other layers go by colour.
 
 - **Machine**: *xTool M2* writes the laser settings into the project; *None* writes only the drawing and leaves
   machine and settings to xTool Studio.
-- **Laser module** (M2): diode 10 W, 20 W, 40 W or infrared 3 W.
+- **Laser module** (M2): diode 40 W (default), 20 W, 10 W or infrared 3 W.
 - **Position**: *As on the artboard*: the artboard's top-left corner is the laser's origin, so the layout stays
   as drawn. *At the origin*: the art moves to the origin with the **Margin**. **Artboard** picks which
   artboard counts.
 - **Material thickness** (M2): goes into the project for the focus.
-- **Cut / Score / Engrave**: power (%), speed (mm/s) and passes. The defaults are xTool's own values for 3 mm
-  basswood with the M2 10 W module: cut 100 % / 6 mm/s, score 60 % / 80 mm/s, engrave 77 % / 200 mm/s. Run a
-  material test for anything else.
+- **Cut / Score / Engrave**: power (%), speed (mm/s) and passes. They arrive in Studio as your own values
+  (not the material's reference), so Studio keeps them. The defaults are xTool's reference for 3 mm basswood
+  plywood with the M2 40 W module: cut 100 % / 15 mm/s, score 18 % / 80 mm/s, engrave 25 % / 180 mm/s. For the
+  10 or 20 W module, or other material, set your own values.
 - **Stroke width** (SVG): the width the strokes are written with, 0.1 mm by default. It only affects the look;
   the laser follows the centre line.
 
@@ -153,6 +154,7 @@ CI tests and builds each push. A release: bump the version in `Cargo.toml` and i
 | `src/manifest.rs`, `src/opts.rs`, `src/i18n.rs` | manifests, options, warnings |
 | `src/lib.rs` | the WebAssembly ABI (`vc_manifest` section, `vc_alloc`, `vc_run`) |
 | `helper/` | the auto-open LaunchAgent |
+| `ci/check_wasm.py` | checks each module's manifest section and exports (CI) |
 
 ## Licence
 

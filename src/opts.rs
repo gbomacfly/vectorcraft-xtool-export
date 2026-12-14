@@ -106,15 +106,15 @@ impl Opts {
             margin: n("margin", 5.0).max(0.0),
             device: if s("device") == "none" { Device::None } else { Device::M2 },
             laser: match s("laser") {
+                "blue10" => Laser::Blue10,
                 "blue20" => Laser::Blue20,
-                "blue40" => Laser::Blue40,
                 "ir3" => Laser::Ir3,
-                _ => Laser::Blue10,
+                _ => Laser::Blue40,
             },
             thickness: n("thickness", 3.0).max(0.0),
-            cut: Setting { power: n("cutPower", 100.0), speed: n("cutSpeed", 6.0), passes: i("cutPasses", 1).max(1) },
-            score: Setting { power: n("scorePower", 60.0), speed: n("scoreSpeed", 80.0), passes: i("scorePasses", 1).max(1) },
-            engrave: Setting { power: n("engravePower", 77.0), speed: n("engraveSpeed", 200.0), passes: i("engravePasses", 1).max(1) },
+            cut: Setting { power: n("cutPower", 100.0), speed: n("cutSpeed", 15.0), passes: i("cutPasses", 1).max(1) },
+            score: Setting { power: n("scorePower", 18.0), speed: n("scoreSpeed", 80.0), passes: i("scorePasses", 1).max(1) },
+            engrave: Setting { power: n("engravePower", 25.0), speed: n("engraveSpeed", 180.0), passes: i("engravePasses", 1).max(1) },
             stroke_mm: n("strokeWidth", 0.1).max(0.001),
         }
     }

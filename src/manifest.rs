@@ -5,7 +5,7 @@
 pub const XS: &str = r#"{
   "id": "de.gbomacfly.xtool-studio",
   "name": "xTool Studio Project",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "kind": "exporter",
   "abi": 1,
   "author": "Sascha (gbomacfly)",
@@ -19,16 +19,16 @@ pub const XS: &str = r#"{
     "position": {"type": "choice", "options": ["artboard", "origin"], "default": "artboard", "label": "Position", "help": "Artboard: the artboard's top-left corner is the laser's origin. Origin: the art is moved to the origin, with the margin."},
     "artboard": {"type": "int", "min": 1, "max": 1000, "default": 1, "label": "Artboard", "visibleWhen": {"position": ["artboard"]}},
     "margin": {"type": "number", "min": 0, "max": 100, "default": 5, "unit": "mm", "label": "Margin", "visibleWhen": {"position": ["origin"]}},
-    "thickness": {"type": "number", "min": 0, "max": 50, "default": 3, "unit": "mm", "label": "Material thickness", "group": "Material", "visibleWhen": {"device": ["m2"]}},
-    "cutPower": {"type": "number", "min": 1, "max": 100, "default": 100, "unit": "%", "label": "Power", "group": "Cut", "visibleWhen": {"device": ["m2"]}},
-    "cutSpeed": {"type": "number", "min": 0.1, "max": 600, "default": 15, "unit": "mm/s", "label": "Speed", "group": "Cut", "visibleWhen": {"device": ["m2"]}},
-    "cutPasses": {"type": "int", "min": 1, "max": 50, "default": 1, "label": "Passes", "group": "Cut", "visibleWhen": {"device": ["m2"]}},
-    "scorePower": {"type": "number", "min": 1, "max": 100, "default": 18, "unit": "%", "label": "Power", "group": "Score", "visibleWhen": {"device": ["m2"]}},
-    "scoreSpeed": {"type": "number", "min": 0.1, "max": 600, "default": 80, "unit": "mm/s", "label": "Speed", "group": "Score", "visibleWhen": {"device": ["m2"]}},
-    "scorePasses": {"type": "int", "min": 1, "max": 50, "default": 1, "label": "Passes", "group": "Score", "visibleWhen": {"device": ["m2"]}},
-    "engravePower": {"type": "number", "min": 1, "max": 100, "default": 25, "unit": "%", "label": "Power", "group": "Engrave", "visibleWhen": {"device": ["m2"]}},
-    "engraveSpeed": {"type": "number", "min": 0.1, "max": 600, "default": 180, "unit": "mm/s", "label": "Speed", "group": "Engrave", "visibleWhen": {"device": ["m2"]}},
-    "engravePasses": {"type": "int", "min": 1, "max": 50, "default": 1, "label": "Passes", "group": "Engrave", "visibleWhen": {"device": ["m2"]}}
+    "thickness": {"type": "number", "min": 0, "max": 50, "default": 3, "unit": "mm", "label": "Material thickness", "visibleWhen": {"device": ["m2"]}},
+    "cutPower": {"type": "number", "min": 1, "max": 100, "default": 100, "unit": "%", "label": "Cut power", "group": "Cut", "visibleWhen": {"device": ["m2"]}},
+    "cutSpeed": {"type": "number", "min": 0.1, "max": 600, "default": 15, "unit": "mm/s", "label": "Cut speed", "group": "Cut", "visibleWhen": {"device": ["m2"]}},
+    "cutPasses": {"type": "int", "min": 1, "max": 50, "default": 1, "label": "Cut passes", "group": "Cut", "visibleWhen": {"device": ["m2"]}},
+    "scorePower": {"type": "number", "min": 1, "max": 100, "default": 18, "unit": "%", "label": "Score power", "group": "Score", "visibleWhen": {"device": ["m2"]}},
+    "scoreSpeed": {"type": "number", "min": 0.1, "max": 600, "default": 80, "unit": "mm/s", "label": "Score speed", "group": "Score", "visibleWhen": {"device": ["m2"]}},
+    "scorePasses": {"type": "int", "min": 1, "max": 50, "default": 1, "label": "Score passes", "group": "Score", "visibleWhen": {"device": ["m2"]}},
+    "engravePower": {"type": "number", "min": 1, "max": 100, "default": 25, "unit": "%", "label": "Engrave power", "group": "Engrave", "visibleWhen": {"device": ["m2"]}},
+    "engraveSpeed": {"type": "number", "min": 0.1, "max": 600, "default": 180, "unit": "mm/s", "label": "Engrave speed", "group": "Engrave", "visibleWhen": {"device": ["m2"]}},
+    "engravePasses": {"type": "int", "min": 1, "max": 50, "default": 1, "label": "Engrave passes", "group": "Engrave", "visibleWhen": {"device": ["m2"]}}
   },
   "translations": {
     "de": {
@@ -42,17 +42,17 @@ pub const XS: &str = r#"{
         "artboard": {"label": "Zeichenfläche"},
         "margin": {"label": "Randabstand"},
         "thickness": {"label": "Materialstärke"},
-        "cutPower": {"label": "Leistung"},
-        "cutSpeed": {"label": "Geschwindigkeit"},
-        "cutPasses": {"label": "Durchgänge"},
-        "scorePower": {"label": "Leistung"},
-        "scoreSpeed": {"label": "Geschwindigkeit"},
-        "scorePasses": {"label": "Durchgänge"},
-        "engravePower": {"label": "Leistung"},
-        "engraveSpeed": {"label": "Geschwindigkeit"},
-        "engravePasses": {"label": "Durchgänge"}
+        "cutPower": {"label": "Schneiden: Leistung"},
+        "cutSpeed": {"label": "Schneiden: Geschwindigkeit"},
+        "cutPasses": {"label": "Schneiden: Durchgänge"},
+        "scorePower": {"label": "Ritzen: Leistung"},
+        "scoreSpeed": {"label": "Ritzen: Geschwindigkeit"},
+        "scorePasses": {"label": "Ritzen: Durchgänge"},
+        "engravePower": {"label": "Gravieren: Leistung"},
+        "engraveSpeed": {"label": "Gravieren: Geschwindigkeit"},
+        "engravePasses": {"label": "Gravieren: Durchgänge"}
       },
-      "groups": {"Material": "Material", "Cut": "Schneiden", "Score": "Ritzen", "Engrave": "Gravieren"}
+      "groups": {"Cut": "Schneiden", "Score": "Ritzen", "Engrave": "Gravieren"}
     }
   }
 }"#;
@@ -61,7 +61,7 @@ pub const XS: &str = r#"{
 pub const SVG: &str = r#"{
   "id": "de.gbomacfly.xtool-svg",
   "name": "SVG for xTool (mm)",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "kind": "exporter",
   "abi": 1,
   "author": "Sascha (gbomacfly)",

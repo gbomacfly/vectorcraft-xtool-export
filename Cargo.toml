@@ -1,7 +1,7 @@
 [package]
 name = "vectorcraft-xtool-export"
 description = "VectorCraft exporter plug-ins for xTool Studio: an .xs project with laser settings and a clean SVG"
-version = "1.0.1"
+version = "1.0.2"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/gbomacfly/vectorcraft-xtool-export"

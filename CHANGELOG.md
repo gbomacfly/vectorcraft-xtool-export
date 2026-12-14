@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+
+- The power, speed and passes fields name their process ("Cut power", "Schneiden: Leistung"): VectorCraft's
+  export dialog does not show parameter groups as sections.
+
 ## 1.0.1
 
 - The laser settings now arrive in xTool Studio as the user's own values (a `custom` patch), so Studio no longer
